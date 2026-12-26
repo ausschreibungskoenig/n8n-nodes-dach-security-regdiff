@@ -1,0 +1,60 @@
+{
+  "name": "n8n-nodes-dach-security-regdiff",
+  "version": "0.1.0",
+  "description": "n8n Community Node for official BSI CERT-Bund WID security advisories (NIS2), German Federal Gazette (BGBl I) and EU EUR-Lex legislation via Apify",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "apify",
+    "bsi",
+    "cert-bund",
+    "nis2",
+    "security-advisories",
+    "bgbl",
+    "eur-lex",
+    "compliance",
+    "germany",
+    "dach"
+  ],
+  "license": "MIT",
+  "homepage": "https://apify.com/auschreibungskoenig/dach-security-regdiff-tracker",
+  "author": {
+    "name": "auschreibungskoenig"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ausschreibungskoenig/n8n-nodes-dach-security-regdiff.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/DachSecurityRegdiffApifyApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/DachSecurityRegdiff/DachSecurityRegdiff.node.js"
+    ]
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/copy-assets.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "n8n-workflow": "^1.85.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
