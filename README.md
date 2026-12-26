@@ -44,3 +44,21 @@ npm install && npm test && npm run build && npm pack --dry-run
 ## Sources & attribution
 
 BSI CERT-Bund WID (wid.cert-bund.de) · Bundesgesetzblatt (amtliche Werke, § 5 UrhG, recht.bund.de) · EUR-Lex (© European Union). Technical monitoring feed only – no legal advice.
+
+---
+
+## Quick API Reference (BSI CERT-Bund WID + BGBl I + EUR-Lex)
+
+Developers searching for **`BSI CERT-Bund WID JSON API`**, **`NIS2 CVE feed Germany`**, or **`recht.bund.de BGBl I RSS`**:
+
+### Run Directly via `curl` (Managed Apify Cloud — Zero Maintenance)
+```bash
+curl -X POST "https://api.apify.com/v2/acts/auschreibungskoenig~dach-security-regdiff-tracker/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"sources":["bsi-wid"],"minSeverity":"high","lookbackDays":14,"maxResults":10}'
+```
+
+### Use Inside AI Agents (Claude / Cursor / MCP)
+Connect via Apify MCP Server: `https://mcp.apify.com/?actors=auschreibungskoenig/dach-security-regdiff-tracker`
+
+*Notice: Normalized official public feeds for monitoring — verify critical security advisories and laws directly on official portals.*
