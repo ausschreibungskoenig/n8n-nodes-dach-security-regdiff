@@ -1,0 +1,226 @@
+{
+  "name": "Daily BSI CERT-Bund NIS2 Security Alert (Critical/High -> Slack & Email)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Daily BSI CERT-Bund Critical & High Security Alert (NIS2)\n\nMonitors official German **BSI CERT-Bund WID** advisories every weekday at **08:00 Europe/Berlin** and sends Critical/High CVE alerts to Slack & Email.\n\n### Quick Setup (3 Minutes)\n1. Install Community Node: `n8n-nodes-dach-security-regdiff` (*Settings → Community Nodes*).\n2. Connect your Apify Personal API Token from https://console.apify.com/settings/integrations.\n3. Connect your Slack / Email credentials and update channel & recipient.\n\n### Pricing & Data Notice\nUses `auschreibungskoenig/dach-security-regdiff-tracker` (**$0.005/validated record**, **$0** on empty runs or errors). Official public BSI CERT-Bund WID source.",
+        "height": 380,
+        "width": 500,
+        "color": 4
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000101",
+      "name": "Setup & Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000001",
+      "name": "Weekday 08:00 Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getRecords",
+        "sources": [
+          "bsi-wid"
+        ],
+        "minSeverity": "high",
+        "keywords": "",
+        "keywordMode": "any",
+        "lookbackDays": 2,
+        "maxResults": 25,
+        "additionalOptions": {
+          "memoryMbytes": 256,
+          "timeoutSecs": 120,
+          "flattenForTables": true
+        }
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000002",
+      "name": "BSI CERT-Bund Critical/High",
+      "type": "n8n-nodes-dach-security-regdiff.dachSecurityRegdiff",
+      "typeVersion": 1,
+      "position": [
+        480,
+        300
+      ],
+      "credentials": {
+        "dachSecurityRegdiffApifyApi": {
+          "id": "REPLACE_WITH_YOUR_APIFY_CREDENTIAL_ID",
+          "name": "Apify API (DACH Security & RegDiff)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map((i) => i.json);\nif (rows.length === 0) {\n  return [{ json: { hasAdvisories: false, count: 0 } }];\n}\nconst lines = rows.map((r, i) => `${i + 1}. [${String(r.severity).toUpperCase()} | CVSS ${r.cvssScore ?? 'k. A.'}] *${r.title}*\\n   CVE: ${r.primaryCve || 'k. A.'}${r.noPatch ? ' | UNGEPATCHT' : ''}\\n   ${r.url}`);\nconst subject = `BSI CERT-Bund: ${rows.length} neue High/Critical Warnmeldungen (NIS2)`;\nconst textMessage = `${subject}\\n\\n${lines.join('\\n\\n')}\\n\\n_Quelle: BSI CERT-Bund WID (wid.cert-bund.de)_`;\nconst htmlItems = rows.map((r) => `<li><a href=\"${r.url}\"><strong>${r.title}</strong></a><br/>${String(r.severity).toUpperCase()} | CVSS ${r.cvssScore ?? 'k. A.'} | CVE: ${r.cveIdsText || 'k. A.'}</li>`);\nconst htmlMessage = `<h2>${subject}</h2><ol>${htmlItems.join('')}</ol><p style=\"font-size:12px;color:#666;\">Quelle: BSI CERT-Bund WID</p>`;\nreturn [{ json: { hasAdvisories: true, count: rows.length, subject, textMessage, htmlMessage } }];"
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000003",
+      "name": "Format Alert Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-has-advisories",
+              "leftValue": "={{ $json.hasAdvisories }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000004",
+      "name": "Any Advisories?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        980,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#security-alerts",
+          "mode": "name"
+        },
+        "text": "={{ $json.textMessage }}",
+        "otherOptions": {}
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000005",
+      "name": "Notify Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1240,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "alerts@example.de",
+        "toEmail": "security@example.de",
+        "subject": "={{ $json.subject }}",
+        "html": "={{ $json.htmlMessage }}",
+        "options": {}
+      },
+      "id": "c3d4e5f6-3001-4000-8000-000000000006",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1240,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Weekday 08:00 Trigger": {
+      "main": [
+        [
+          {
+            "node": "BSI CERT-Bund Critical/High",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BSI CERT-Bund Critical/High": {
+      "main": [
+        [
+          {
+            "node": "Format Alert Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Alert Digest": {
+      "main": [
+        [
+          {
+            "node": "Any Advisories?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any Advisories?": {
+      "main": [
+        [
+          {
+            "node": "Notify Slack",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Berlin"
+  },
+  "versionId": "1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "NIS2"
+    },
+    {
+      "name": "BSI"
+    },
+    {
+      "name": "Security"
+    }
+  ]
+}
