@@ -2,13 +2,16 @@ import type {
 	IAuthenticateGeneric,
 	ICredentialTestRequest,
 	ICredentialType,
+	Icon,
 	INodeProperties,
 } from 'n8n-workflow';
 
 export class DachSecurityRegdiffApifyApi implements ICredentialType {
 	name = 'dachSecurityRegdiffApifyApi';
 
-	displayName = 'Apify API (DACH Security & RegDiff)';
+	displayName = 'DACH Security & RegDiff Apify API';
+
+	icon: Icon = 'file:../nodes/DachSecurityRegdiff/dachSecurityRegdiff.svg';
 
 	documentationUrl = 'https://console.apify.com/settings/integrations';
 
