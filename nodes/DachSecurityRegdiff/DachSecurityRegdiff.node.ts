@@ -247,8 +247,8 @@ export class DachSecurityRegdiff implements INodeType {
 					});
 					continue;
 				}
-				if (error instanceof NodeOperationError || error instanceof NodeApiError) {
-					throw error;
+				if (error instanceof NodeOperationError) {
+					throw new NodeOperationError(this.getNode(), error, { itemIndex });
 				}
 				throw new NodeApiError(this.getNode(), error as JsonObject, {
 					itemIndex,
