@@ -1,0 +1,23 @@
+{
+	"node": "n8n-nodes-dach-security-regdiff.dachSecurityRegdiff",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Development", "Data & Storage"],
+	"subcategories": {
+		"Development": ["Security"],
+		"Data & Storage": ["Open Data"]
+	},
+	"alias": ["BSI", "CERT-Bund", "WID", "NIS2", "BGBl", "Bundesgesetzblatt", "EUR-Lex", "CVE", "Security Advisory", "Compliance", "Apify"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://console.apify.com/settings/integrations"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://apify.com/auschreibungskoenig/dach-security-regdiff-tracker"
+			}
+		]
+	}
+}
