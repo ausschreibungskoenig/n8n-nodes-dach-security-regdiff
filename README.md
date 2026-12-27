@@ -2,7 +2,7 @@
 
 n8n Community Node for **official BSI CERT-Bund WID security advisories (NIS2)**, the **German Federal Gazette (Bundesgesetzblatt Teil I, recht.bund.de)** and **EU EUR-Lex legislation** — straight inside your n8n workflows, with CVSS/severity filters, keyword matching, table-ready output and **AI Agent Tool support (`usableAsTool: true`)**.
 
-Powered by the HTTP-first Apify Actor **[DACH Security & RegDiff Tracker (`auschreibungskoenig/dach-security-regdiff-tracker`)](https://apify.com/auschreibungskoenig/dach-security-regdiff-tracker)**.
+Powered by the HTTP-first Apify Actor **[DACH Security & RegDiff Tracker (`ausschreibungskoenig/dach-security-regdiff-tracker`)](https://apify.com/ausschreibungskoenig/dach-security-regdiff-tracker)**.
 
 ## Features
 
@@ -32,8 +32,8 @@ Import via workflow menu → **Import from File**, then assign your Apify creden
 
 ## Related tools
 
-- [German & EU Public Tenders Extractor](https://apify.com/auschreibungskoenig/de-eu-public-tenders-extractor) / `n8n-nodes-de-eu-public-tenders`
-- [EU VAT & Impressum KYB Verifier](https://apify.com/auschreibungskoenig/eu-vat-impressum-kyb-verifier)
+- [German & EU Public Tenders Extractor](https://apify.com/ausschreibungskoenig/de-eu-public-tenders-extractor) / `n8n-nodes-de-eu-public-tenders`
+- [EU VAT & Impressum KYB Verifier](https://apify.com/ausschreibungskoenig/eu-vat-impressum-kyb-verifier)
 
 ## Development
 
@@ -53,12 +53,12 @@ Developers searching for **`BSI CERT-Bund WID JSON API`**, **`NIS2 CVE feed Germ
 
 ### Run Directly via `curl` (Managed Apify Cloud — Zero Maintenance)
 ```bash
-curl -X POST "https://api.apify.com/v2/acts/auschreibungskoenig~dach-security-regdiff-tracker/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+curl -X POST "https://api.apify.com/v2/acts/ausschreibungskoenig~dach-security-regdiff-tracker/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"sources":["bsi-wid"],"minSeverity":"high","lookbackDays":14,"maxResults":10}'
 ```
 
 ### Use Inside AI Agents (Claude / Cursor / MCP)
-Connect via Apify MCP Server: `https://mcp.apify.com/?actors=auschreibungskoenig/dach-security-regdiff-tracker`
+Connect via Apify MCP Server: `https://mcp.apify.com/?actors=ausschreibungskoenig/dach-security-regdiff-tracker`
 
 *Notice: Normalized official public feeds for monitoring — verify critical security advisories and laws directly on official portals.*
