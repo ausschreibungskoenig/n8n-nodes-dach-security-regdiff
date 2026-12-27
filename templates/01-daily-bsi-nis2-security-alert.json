@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Daily BSI CERT-Bund Critical & High Security Alert (NIS2)\n\nMonitors official German **BSI CERT-Bund WID** advisories every weekday at **08:00 Europe/Berlin** and sends Critical/High CVE alerts to Slack & Email.\n\n### Quick Setup (3 Minutes)\n1. Install Community Node: `n8n-nodes-dach-security-regdiff` (*Settings → Community Nodes*).\n2. Connect your Apify Personal API Token from https://console.apify.com/settings/integrations.\n3. Connect your Slack / Email credentials and update channel & recipient.\n\n### Pricing & Data Notice\nUses `auschreibungskoenig/dach-security-regdiff-tracker` (**$0.005/validated record**, **$0** on empty runs or errors). Official public BSI CERT-Bund WID source.",
+        "content": "## Daily BSI CERT-Bund Critical & High Security Alert (NIS2)\n\nMonitors official German **BSI CERT-Bund WID** advisories every weekday at **08:00 Europe/Berlin** and sends Critical/High CVE alerts to Slack & Email.\n\n### Quick Setup (3 Minutes)\n1. Install Community Node: `n8n-nodes-dach-security-regdiff` (*Settings → Community Nodes*).\n2. Connect your Apify Personal API Token from https://console.apify.com/settings/integrations.\n3. Connect your Slack / Email credentials and update channel & recipient.\n\n### Pricing & Data Notice\nUses `ausschreibungskoenig/dach-security-regdiff-tracker` (**$0.005/validated record**, **$0** on empty runs or errors). Official public BSI CERT-Bund WID source.",
         "height": 380,
         "width": 500,
         "color": 4
