@@ -82,7 +82,7 @@ describe('Helpers', () => {
 		expect(normalizeActorIdForUrl()).toBe(DEFAULT_ACTOR_ID);
 		expect(normalizeActorIdForUrl('a/b')).toBe('a~b');
 		const url = buildApifySyncRunUrl({ timeoutSecs: 90, memoryMbytes: 256 });
-		expect(url).toContain('/acts/auschreibungskoenig~dach-security-regdiff-tracker/run-sync-get-dataset-items?');
+		expect(url).toContain('/acts/ausschreibungskoenig~dach-security-regdiff-tracker/run-sync-get-dataset-items?');
 		expect(url).toContain('timeout=90');
 	});
 
