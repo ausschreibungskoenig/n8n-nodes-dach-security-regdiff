@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## BGBl I & EU EUR-Lex Regulatory Compliance Sheet\n\nAutomatically tracks newly published **German Federal Laws (BGBl I, `recht.bund.de`)** and **EU EUR-Lex** legislation every day and upserts them into Google Sheets without duplicates (matching on `id`).\n\n### Quick Setup (3 Minutes)\n1. Install Community Node: `n8n-nodes-dach-security-regdiff` (*Settings → Community Nodes*).\n2. Connect your Apify Personal API Token from https://console.apify.com/settings/integrations.\n3. Select your Google Sheet and replace placeholder IDs.\n\n### Pricing & Data Notice\nUses `auschreibungskoenig/dach-security-regdiff-tracker` (**$0.005/validated record**, **$0** on empty runs or errors). Official public sources (§ 5 UrhG / EUR-Lex).",
+        "content": "## BGBl I & EU EUR-Lex Regulatory Compliance Sheet\n\nAutomatically tracks newly published **German Federal Laws (BGBl I, `recht.bund.de`)** and **EU EUR-Lex** legislation every day and upserts them into Google Sheets without duplicates (matching on `id`).\n\n### Quick Setup (3 Minutes)\n1. Install Community Node: `n8n-nodes-dach-security-regdiff` (*Settings → Community Nodes*).\n2. Connect your Apify Personal API Token from https://console.apify.com/settings/integrations.\n3. Select your Google Sheet and replace placeholder IDs.\n\n### Pricing & Data Notice\nUses `ausschreibungskoenig/dach-security-regdiff-tracker` (**$0.005/validated record**, **$0** on empty runs or errors). Official public sources (§ 5 UrhG / EUR-Lex).",
         "height": 380,
         "width": 500,
         "color": 4
